@@ -164,6 +164,7 @@ def one_energy(arr,ix,iy,nmax):
     en += 0.5*(1.0 - 3.0*np.cos(ang)**2)
     return en
 #=======================================================================
+@njit
 def all_energy(arr,nmax):
     """
     Arguments:
@@ -177,7 +178,8 @@ def all_energy(arr,nmax):
     """
     enall = 0.0
     for i in range(nmax):
-        enall += sum(one_energy(arr, i, j, nmax) for j in range(nmax))
+        for j in range(nmax):
+            enall += one_energy(arr, i, j, nmax)
     return enall
 #=======================================================================
 @njit
