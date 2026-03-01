@@ -28,6 +28,7 @@ import datetime
 import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib as mpl
+from numba import njit
 
 #=======================================================================
 def initdat(nmax):
@@ -128,6 +129,7 @@ def savedat(arr,nsteps,Ts,runtime,ratio,energy,order,nmax):
         print("   {:05d}    {:6.4f} {:12.4f}  {:6.4f} ".format(i,ratio[i],energy[i],order[i]),file=FileOut)
     FileOut.close()
 #=======================================================================
+@njit
 def one_energy(arr,ix,iy,nmax):
     """
     Arguments:
@@ -162,6 +164,7 @@ def one_energy(arr,ix,iy,nmax):
     en += 0.5*(1.0 - 3.0*np.cos(ang)**2)
     return en
 #=======================================================================
+@njit
 def all_energy(arr,nmax):
     """
     Arguments:
@@ -175,10 +178,10 @@ def all_energy(arr,nmax):
     """
     enall = 0.0
     for i in range(nmax):
-        for j in range(nmax):
-            enall += one_energy(arr,i,j,nmax)
+        enall += sum(one_energy(arr, i, j, nmax) for j in range(nmax))
     return enall
 #=======================================================================
+@njit
 def get_order(arr,nmax):
     """
     Arguments:
@@ -198,15 +201,17 @@ def get_order(arr,nmax):
     # put it in a (3,i,j) array.
     #
     lab = np.vstack((np.cos(arr),np.sin(arr),np.zeros_like(arr))).reshape(3,nmax,nmax)
+    
+    N = nmax * nmax
     for a in range(3):
         for b in range(3):
-            for i in range(nmax):
-                for j in range(nmax):
-                    Qab[a,b] += 3*lab[a,i,j]*lab[b,i,j] - delta[a,b]
-    Qab = Qab/(2*nmax*nmax)
+            Qab[a,b] = 3*np.sum(lab[a]*lab[b]) - N*delta[a,b]
+    
+    Qab = Qab/(2*N)
     eigenvalues,eigenvectors = np.linalg.eig(Qab)
     return eigenvalues.max()
 #=======================================================================
+@njit
 def MC_step(arr,Ts,nmax):
     """
     Arguments:
