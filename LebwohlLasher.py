@@ -182,7 +182,7 @@ def all_energy(arr,nmax):
             enall += one_energy(arr,i,j,nmax)
     return enall
 #=======================================================================
-@njit
+
 def get_order(arr,nmax):
     """
     Arguments:
@@ -211,7 +211,7 @@ def get_order(arr,nmax):
     eigenvalues,eigenvectors = np.linalg.eig(Qab)
     return eigenvalues.max()
 #=======================================================================
-@njit
+
 def MC_step(arr,Ts,nmax):
     """
     Arguments:
