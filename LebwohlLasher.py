@@ -201,11 +201,12 @@ def get_order(arr,nmax):
     # put it in a (3,i,j) array.
     #
     lab = np.vstack((np.cos(arr),np.sin(arr),np.zeros_like(arr))).reshape(3,nmax,nmax)
-    N = nmax*nmax
-    for a in prange(3):
+    for a in range(3):
         for b in range(3):
-            Qab[a,b] = 3*np.sum(3*lab[a]*lab[b]) - N*delta[a,b]
-    Qab = Qab/(2*N)
+            for i in prange(nmax):
+                for j in range(nmax):
+                    Qab[a,b] += 3*lab[a,i,j]*lab[b,i,j] - delta[a,b]
+    Qab = Qab/(2*nmax*nmax)
     eigenvalues,eigenvectors = np.linalg.eig(Qab)
     return eigenvalues.max()
 #=======================================================================
