@@ -202,7 +202,7 @@ def get_order(arr,nmax):
     #
     lab = np.vstack((np.cos(arr),np.sin(arr),np.zeros_like(arr))).reshape(3,nmax,nmax)
     N = nmax*nmax
-    for a in range(3):
+    for a in prange(3):
         for b in range(3):
             Qab[a,b] = 3*np.sum(3*lab[a]*lab[b]) - N*delta[a,b]
     Qab = Qab/(2*N)
