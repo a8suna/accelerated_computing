@@ -55,3 +55,38 @@ def get_order(arr, int nmax):
     eigenvalues, eigenvectors = np.linalg.eig(Qab)
 
     return eigenvalues.max()
+
+#func 4
+
+def MC_step(arr, double Ts, int nmax):
+
+    cdef double scale = 0.1 + Ts
+    cdef int accept = 0
+    cdef int i, j, ix, iy
+    cdef double ang, en0, en1, boltz
+
+    xran = np.random.randint(0, high=nmax, size=(nmax,nmax))
+    yran = np.random.randint(0, high=nmax, size=(nmax,nmax))
+    aran = np.random.normal(scale=scale, size=(nmax,nmax))
+
+    for i in range(nmax):
+        for j in range(nmax):
+            ix = xran[i,j]
+            iy = yran[i,j]
+            ang = aran[i,j]
+
+            en0 = one_energy(arr, ix, iy, nmax)
+            arr[ix,iy] += ang
+            en1 = one_energy(arr, ix, iy, nmax)
+
+            if en1 <= en0:
+                accept += 1
+            else:
+                boltz = np.exp(-(en1 - en0) / Ts)
+
+                if boltz >= np.random.uniform(0.0,1.0):
+                    accept += 1
+                else:
+                    arr[ix,iy] -= ang
+
+    return accept/(nmax*nmax)
