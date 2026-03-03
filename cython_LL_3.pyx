@@ -2,6 +2,7 @@
 import numpy as np
 cimport numpy as np
 from libc.math cimport cos, sin, exp
+from libc.stdlib cimport rand, RAND_MAX
 cimport cython
 
 def one_energy(double[:,:] arr, int ix, int iy, int nmax):
@@ -41,21 +42,45 @@ def all_energy(double[:,:] arr, int nmax):
     return enall
 
 #func 3
+#removed due to broken order
 
-def get_order(double[:,:] arr, int nmax):
+#func 4
 
-    cdef int a, b, i, j
-    cdef double[:,:,:] lab
-    cdef double Qab[3][3]
-    cdef double delta[3][3]
-    cdef double norm = 2.0 * nmax * nmax
+def MC_step(double[:,:] arr, double Ts, int nmax):
 
-    lab = np.vstack((np.cos(arr),np.sin(arr),np.zeros_like(arr))).reshape(3,nmax,nmax)
-    for a in range(3):
-        for b in range(3):
-            for i in range(nmax):
-                for j in range(nmax):
-                    Qab[a][b] += 3*lab[a,i,j]*lab[b,i,j] - delta[a][b]
+    cdef double scale = 0.1 + Ts
+    cdef int accept = 0
+    cdef int i, j, ix, iy
+    cdef double ang, en0, en1, boltz
 
-    eigenvalues,eigenvectors = np.linalg.eig(Qab)
-    return eigenvalues.max()
+    xran = np.random.randint(0, high=nmax, size=(nmax,nmax), dtype=np.int32)
+    yran = np.random.randint(0, high=nmax, size=(nmax,nmax), dtype=np.int32)
+    aran = np.random.normal(scale=scale, size=(nmax,nmax))
+
+    cdef int[:,:] xview = xran
+    cdef int[:,:] yview = yran
+    cdef double[:,:] aview = aran
+
+    for i in range(nmax):
+        for j in range(nmax):
+
+            ix = xview[i,j]
+            iy = yview[i,j]
+            ang = aview[i,j]
+
+            en0 = one_energy(arr, ix, iy, nmax)
+            arr[ix,iy] += ang
+            en1 = one_energy(arr, ix, iy, nmax)
+
+            if en1 <= en0:
+                accept += 1
+            else:
+                boltz = exp(-(en1 - en0) / Ts)
+
+                if boltz >= np.random.uniform(0.0,1.0):
+                    accept += 1
+                else:
+                    arr[ix,iy] -= ang
+
+    return accept/(nmax*nmax)
+
