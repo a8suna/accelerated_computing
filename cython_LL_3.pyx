@@ -31,13 +31,14 @@ cdef double one_energy(double[:,:] arr, int ix, int iy, int nmax) nogil:
 
 # func 2
 
-def all_energy(double[:,:] arr, int nmax):
+cdef double all_energy(double[:,:] arr, int nmax) nogil:
 
     cdef double enall = 0.0
     cdef int i, j
     cdef double en_sum
 
     for i in prange(nmax, nogil=True):
+        en_sum = 0.0
         for j in range(nmax):
             en_sum += one_energy(arr, i, j, nmax)
         with gil:
