@@ -5,6 +5,10 @@ from libc.stdlib cimport rand, RAND_MAX
 from libc.math cimport cos, sin, exp    
 cimport cython
 from cython.parallel import prange
+# cython: boundscheck=False
+# cython: wraparound=False
+# cython: cdivision=True
+
 
 cdef double one_energy(double[:,:] arr, int ix, int iy, int nmax) nogil:
 
@@ -51,7 +55,7 @@ cpdef double all_energy(double[:,:] arr, int nmax):
 
 #func 4
 
-def MC_step(double[:,:] arr, double Ts, int nmax):
+cpdef MC_step(double[:,:] arr, double Ts, int nmax):
 
     cdef double scale = 0.1 + Ts
     cdef int accept = 0
