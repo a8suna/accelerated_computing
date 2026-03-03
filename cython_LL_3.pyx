@@ -4,8 +4,12 @@ cimport numpy as np
 from libc.stdlib cimport rand, RAND_MAX
 from libc.math cimport cos, sin, exp    
 cimport cython
+# cython: boundscheck=False
+# cython: wraparound=False
+# cython: cdivision=True
+# cython: language_level=3
 
-def one_energy(double[:,:] arr, int ix, int iy, int nmax):
+cpdef one_energy(double[:,:] arr, int ix, int iy, int nmax):
 
     cdef double en = 0.0
     cdef int ixp = (ix+1) % nmax
@@ -30,7 +34,7 @@ def one_energy(double[:,:] arr, int ix, int iy, int nmax):
 
 # func 2
 
-def all_energy(double[:,:] arr, int nmax):
+cpdef all_energy(double[:,:] arr, int nmax):
 
     cdef double enall = 0.0
     cdef int i, j
@@ -46,7 +50,7 @@ def all_energy(double[:,:] arr, int nmax):
 
 #func 4
 
-def MC_step(double[:,:] arr, double Ts, int nmax):
+cpdef MC_step(double[:,:] arr, double Ts, int nmax):
 
     cdef double scale = 0.1 + Ts
     cdef int accept = 0
@@ -82,5 +86,5 @@ def MC_step(double[:,:] arr, double Ts, int nmax):
                 else:
                     arr[ix,iy] -= ang
 
-    return accept/(nmax*nmax)
+    return accept/(nmax*nmax*1.0)
 
