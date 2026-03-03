@@ -31,7 +31,10 @@ cdef double one_energy(double[:,:] arr, int ix, int iy, int nmax) nogil:
 
 # func 2
 
-cdef double all_energy(double[:,:] arr, int nmax) nogil:
+cpdef double all_energy(double[:,:] arr, int nmax):
+    return _all_energy(arr, nmax)
+
+cdef double _all_energy(double[:,:] arr, int nmax) nogil:
 
     cdef double enall = 0.0
     cdef int i, j
