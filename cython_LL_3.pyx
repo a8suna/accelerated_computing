@@ -39,3 +39,23 @@ def all_energy(double[:,:] arr, int nmax):
             enall += one_energy(arr, i, j, nmax)
 
     return enall
+
+#func 3
+
+def get_order(double[:,:] arr, int nmax):
+
+    cdef int a, b, i, j
+    cdef double[:,:,:] lab
+    cdef double Qab[3][3]
+    cdef double delta[3][3]
+    cdef double norm = 2.0 * nmax * nmax
+
+    lab = np.vstack((np.cos(arr),np.sin(arr),np.zeros_like(arr))).reshape(3,nmax,nmax)
+    for a in range(3):
+        for b in range(3):
+            for i in range(nmax):
+                for j in range(nmax):
+                    Qab[a][b] += 3*lab[a,i,j]*lab[b,i,j] - delta[a][b]
+
+    eigenvalues,eigenvectors = np.linalg.eig(Qab)
+    return eigenvalues.max()
