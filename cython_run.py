@@ -1,10 +1,11 @@
 import cython_LL_3
 import LebwohlLasher
+import sys
 
-ITERATIONS = 1000
-SIZE = 20
-TEMPERATURE = 0.5
-PLOTFLAG = 0
+ITERATIONS = int(sys.argv[1])
+SIZE = int(sys.argv[2])
+TEMPERATURE = float(sys.argv[3])
+PLOTFLAG = int(sys.argv[4])
 
 LebwohlLasher.one_energy = cython_LL_3.one_energy
 LebwohlLasher.all_energy = cython_LL_3.all_energy
