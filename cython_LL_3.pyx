@@ -4,8 +4,9 @@ cimport numpy as np
 from libc.stdlib cimport rand, RAND_MAX
 from libc.math cimport cos, sin, exp    
 cimport cython
+from cython.parallel import prange
 
-def one_energy(double[:,:] arr, int ix, int iy, int nmax):
+cdef double one_energy(double[:,:] arr, int ix, int iy, int nmax) nogil:
 
     cdef double en = 0.0
     cdef int ixp = (ix+1) % nmax
@@ -34,10 +35,13 @@ def all_energy(double[:,:] arr, int nmax):
 
     cdef double enall = 0.0
     cdef int i, j
+    cdef double en_sum
 
-    for i in range(nmax):
+    for i in prange(nmax, nogil=True):
         for j in range(nmax):
-            enall += one_energy(arr, i, j, nmax)
+            en_sum += one_energy(arr, i, j, nmax)
+        with gil:
+            enall += en_sum
 
     return enall
 
