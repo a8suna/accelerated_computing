@@ -176,7 +176,7 @@ def all_energy(arr,nmax):
     """
     enall = 0.0
     for i in range(nmax):
-        enall += sum(one_energy(arr, i, j, nmax) for j in range)
+        enall += sum(one_energy(arr, i, j, nmax) for j in range(nmax))
     return enall
 #=======================================================================
 def get_order(arr,nmax):
