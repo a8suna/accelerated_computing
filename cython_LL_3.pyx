@@ -1,8 +1,8 @@
 #LL_3 adding cython libraries cimport and maths
 import numpy as np
 cimport numpy as np
-from libc.math cimport cos, sin, exp
 from libc.stdlib cimport rand, RAND_MAX
+from libc.math cimport cos, sin, exp    
 cimport cython
 
 def one_energy(double[:,:] arr, int ix, int iy, int nmax):
@@ -77,7 +77,7 @@ def MC_step(double[:,:] arr, double Ts, int nmax):
             else:
                 boltz = exp(-(en1 - en0) / Ts)
 
-                if boltz >= np.random.uniform(0.0,1.0):
+                if boltz >= rand() / <double>RAND_MAX:
                     accept += 1
                 else:
                     arr[ix,iy] -= ang
