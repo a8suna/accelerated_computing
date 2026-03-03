@@ -1,9 +1,11 @@
-
-import cython_LL_1
+import cython_LL_2
+import LebwohlLasher
 
 ITERATIONS = 1000
 SIZE = 20
 TEMPERATURE = 0.5
 PLOTFLAG = 0
 
-cython_LL_1.main("cython_LL_1",ITERATIONS,SIZE,TEMPERATURE,PLOTFLAG)
+LebwohlLasher.one_energy = cython_LL_2.one_energy
+
+LebwohlLasher.main("cython_LL_2",ITERATIONS,SIZE,TEMPERATURE,PLOTFLAG)
