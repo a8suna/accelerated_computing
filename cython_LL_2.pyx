@@ -8,11 +8,7 @@ def one_energy( arr,int ix, int iy, int nmax):
     cdef int ixm = (ix-1)%nmax # of the neighbours
     cdef int iyp = (iy+1)%nmax # with wraparound
     cdef int iym = (iy-1)%nmax #
-    
-#
-# Add together the 4 neighbour contributions
-# to the energy
-#
+
     cdef double ang
     ang = arr[ix,iy]-arr[ixp,iy]
     en += 0.5*(1.0 - 3.0*np.cos(ang)**2)
@@ -23,3 +19,14 @@ def one_energy( arr,int ix, int iy, int nmax):
     ang = arr[ix,iy]-arr[ix,iym]
     en += 0.5*(1.0 - 3.0*np.cos(ang)**2)
     return en
+
+#func2
+
+def all_energy( arr, int nmax):
+
+    cdef double enall = 0.0
+    cdef int i, j
+    for i in range(nmax):
+        for j in range(nmax):
+            enall += one_energy(arr,i,j,nmax)
+    return enall
