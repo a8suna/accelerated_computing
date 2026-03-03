@@ -7,5 +7,6 @@ TEMPERATURE = 0.5
 PLOTFLAG = 0
 
 LebwohlLasher.one_energy = cython_LL_3.one_energy
+LebwohlLasher.all_energy = cython_LL_3.all_energy
 
 LebwohlLasher.main("cython_LL_3",ITERATIONS,SIZE,TEMPERATURE,PLOTFLAG)

@@ -26,3 +26,16 @@ def one_energy(double[:,:] arr, int ix, int iy, int nmax):
     en += 0.5 * (1.0 - 3.0 * cos(ang) * cos(ang))
 
     return en
+
+# func 2
+
+def all_energy(double[:,:] arr, int nmax):
+
+    cdef double enall = 0.0
+    cdef int i, j
+
+    for i in range(nmax):
+        for j in range(nmax):
+            enall += one_energy(arr, i, j, nmax)
+
+    return enall
