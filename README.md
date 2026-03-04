@@ -1,3 +1,3 @@
-#Accelerated computing mini project 1
+SCIFM0004: Lebwohl-Lasher Model of Liquid Crystals
+This project aims to accelerate the Lebwohl Lasher simulation using different methods.
 
-SCIFM0004 project 1: Lebwohl-Lasher Model of Liquid Crystals
